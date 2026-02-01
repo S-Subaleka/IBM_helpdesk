@@ -1,132 +1,91 @@
 /* SLAescalation.css */
 
-/* Table styling */
-.sla-table {
-  width: 100%;
-  border-collapse: collapse;
-  margin-top: 20px;
+/* Add smooth transitions */
+* {
+  transition: background-color 0.2s ease, border-color 0.2s ease;
 }
 
-.sla-table th,
-.sla-table td {
-  border: 1px solid #ddd;
-  padding: 10px;
-  text-align: left;
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
 }
 
-.sla-table th {
-  background-color: #4f46e5; /* Indigo */
-  color: white;
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 4px;
 }
 
-.sla-table tr:nth-child(even) {
-  background-color: #f9f9f9;
+::-webkit-scrollbar-thumb {
+  background: #888;
+  border-radius: 4px;
 }
 
-.sla-table tr:hover {
-  background-color: #eef2ff;
+::-webkit-scrollbar-thumb:hover {
+  background: #555;
 }
 
-/* Countdown timer colors */
-.countdown {
-  font-weight: bold;
-  padding: 4px 8px;
-  border-radius: 6px;
-  color: white;
+/* Animation for countdown */
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.8;
+  }
 }
 
-.countdown.green {
-  background-color: #16a34a; /* green */
+.critical-countdown {
+  animation: pulse 1s infinite;
 }
 
-.countdown.yellow {
-  background-color: #facc15; /* yellow */
-  color: black;
+/* Modal animation */
+@keyframes modalFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
-.countdown.red {
-  background-color: #dc2626; /* red */
+.modal-enter {
+  animation: modalFadeIn 0.3s ease-out;
 }
 
-/* Buttons */
-.button {
-  padding: 6px 14px;
-  border: none;
-  border-radius: 6px;
-  font-weight: bold;
-  cursor: pointer;
-  transition: all 0.2s;
+/* Progress bar animation */
+.progress-bar-transition {
+  transition: width 1s ease-in-out;
 }
 
-.button.add {
-  background-color: #4ade80; /* light green */
-  color: white;
+/* Status badge animations */
+.status-badge {
+  transition: all 0.3s ease;
 }
 
-.button.add:hover {
-  background-color: #16a34a; /* darker green */
+.status-badge:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
 }
 
-.button.view {
-  background-color: #60a5fa; /* light blue */
-  color: white;
+/* Button hover effects */
+.btn-hover {
+  transition: all 0.2s ease;
 }
 
-.button.view:hover {
-  background-color: #1d4ed8; /* darker blue */
+.btn-hover:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
 }
 
-/* Modal Styling */
-.modal-backdrop {
-  position: fixed;
-  inset: 0;
-  background-color: rgba(0,0,0,0.5);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  z-index: 50;
+/* Card hover effects */
+.card-hover {
+  transition: all 0.3s ease;
 }
 
-.modal {
-  background-color: white;
-  padding: 20px 30px;
-  border-radius: 12px;
-  max-width: 500px;
-  width: 90%;
-  box-shadow: 0 5px 20px rgba(0,0,0,0.3);
-  text-align: center;
-  animation: fadeIn 0.3s ease-in-out;
-}
-
-.modal h2 {
-  margin-bottom: 15px;
-  color: #4f46e5;
-}
-
-.modal p {
-  margin-bottom: 20px;
-}
-
-.modal button {
-  margin: 0 10px;
-  padding: 8px 16px;
-  border-radius: 8px;
-  font-weight: bold;
-  border: none;
-  cursor: pointer;
-}
-
-.modal button.confirm {
-  background-color: #4ade80;
-  color: white;
-}
-
-.modal button.cancel {
-  background-color: #f87171;
-  color: white;
-}
-
-@keyframes fadeIn {
-  from { opacity: 0; transform: translateY(-10px); }
-  to { opacity: 1; transform: translateY(0); }
+.card-hover:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
 }
